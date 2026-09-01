@@ -1,34 +1,67 @@
 import { useState } from "react";
-import Project from "../components/Project";
+import CurvedProjectsCarousel from "../components/CurvedProjectsCarousel";
 import { myProjects } from "../constants";
-import { motion, useMotionValue, useSpring } from "motion/react";
+
+const categories = ["All", "AI & ML", "SaaS & Web", "Tools"];
+
 const Projects = () => {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { damping: 10, stiffness: 50 });
-  const springY = useSpring(y, { damping: 10, stiffness: 50 });
-  const handleMouseMove = (e) => {
-    x.set(e.clientX + 20);
-    y.set(e.clientY + 20);
-  };
-  const [preview, setPreview] = useState(null);
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const filteredProjects =
+    activeCategory === "All"
+      ? myProjects
+      : myProjects.filter((project) => {
+          if (activeCategory === "AI & ML") return project.category === "AI & ML";
+          if (activeCategory === "SaaS & Web")
+            return (
+              project.category === "SaaS & Web" ||
+              project.category === "Dashboard & Analytics" ||
+              project.category === "E-Commerce" ||
+              project.category === "Startup & Community"
+            );
+          if (activeCategory === "Tools")
+            return (
+              project.category === "Productivity & Tools" ||
+              project.category === "FinTech & Utility"
+            );
+          return true;
+        });
+
   return (
-    <section id="projects"
-      onMouseMove={handleMouseMove}
-      className="relative c-space section-spacing"
-    >
-      <h2 className="text-heading">My Selected Projects</h2>
-      <div className="bg-gradient-to-r from-transparent via-neutral-700 to-transparent mt-12 h-[1px] w-full" />
-      {myProjects.map((project) => (
-        <Project key={project.id} {...project} setPreview={setPreview} />
-      ))}
-      {preview && (
-        <motion.img
-          className="fixed top-0 left-0 z-50 object-cover h-56 rounded-lg shadow-lg pointer-events-none w-80"
-          src={preview}
-          style={{ x: springX, y: springY }}
-        />
-      )}
+    <section id="projects" className="relative c-space section-spacing overflow-hidden">
+      {/* Section Header */}
+      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end mb-8">
+        <div>
+          <div className="inline-flex items-center gap-2 px-3 py-1 mb-3 text-xs font-semibold uppercase tracking-wider rounded-full bg-white/5 border border-white/10 text-lavender">
+            <span className="w-2 h-2 rounded-full bg-mint animate-pulse" />
+            Featured Work
+          </div>
+          <h2 className="text-heading">Featured Projects</h2>
+          <p className="mt-2 text-sm md:text-base text-neutral-400 max-w-xl">
+            Explore recent enterprise SaaS platforms, AI systems, and full-stack web applications.
+          </p>
+        </div>
+
+        {/* Category Filter Pills */}
+        <div className="flex flex-wrap gap-2">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveCategory(cat)}
+              className={`px-4 py-2 text-xs font-semibold rounded-full transition-all cursor-pointer ${
+                activeCategory === cat
+                  ? "bg-gradient-to-r from-royal to-lavender text-white shadow-lg shadow-lavender/20 scale-105"
+                  : "bg-white/5 text-neutral-400 hover:text-white hover:bg-white/10 border border-white/5"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* 3D Curved Infinite Carousel */}
+      <CurvedProjectsCarousel projects={filteredProjects} />
     </section>
   );
 };
