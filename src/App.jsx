@@ -1,50 +1,55 @@
 import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./sections/Navbar";
-import Hero from "./sections/Hero";
-import ScrollStatement from "./components/ScrollStatement";
-import About from "./sections/About";
-import Experience from "./sections/Experience";
-import Projects from "./sections/Projects";
-import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
 import ScrollProgress from "./components/ScrollProgress";
 import BackToTop from "./components/BackToTop";
 import ScrollTrainTrack from "./components/ScrollTrainTrack";
 import FloatingSocials from "./components/FloatingSocials";
+import ScrollToTop from "./components/ScrollToTop";
+
+// Dedicated Separate Pages
+import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
+import ExperiencePage from "./pages/ExperiencePage";
+import ProjectsPage from "./pages/ProjectsPage";
+import ContactPage from "./pages/ContactPage";
 
 const App = () => {
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-primary text-white selection:bg-lavender selection:text-white">
-      {/* 1. Full-Page Background Glowing Railway Track & 3D Train */}
-      <ScrollTrainTrack />
+    <BrowserRouter>
+      <ScrollToTop />
+      <div className="relative min-h-screen w-full overflow-x-hidden bg-primary text-white selection:bg-lavender selection:text-white">
+        {/* Full-Page Background Glowing Railway Track & 3D Train */}
+        <ScrollTrainTrack />
 
-      {/* 2. Top Scroll Progress Bar */}
-      <ScrollProgress />
+        {/* Top Scroll Progress Bar */}
+        <ScrollProgress />
 
-      {/* 3. Navigation Bar */}
-      <Navbar />
+        {/* Global Navigation Bar */}
+        <Navbar />
 
-      {/* 4. Full-Width 3D Galaxy & Laptop Hero */}
-      <Hero />
+        {/* Route Definitions for Separate Pages */}
+        <div className="relative z-10">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/experience" element={<ExperiencePage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            {/* Fallback to Home */}
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </div>
 
-      {/* 5. Kinetic Word-by-Word Scroll Reveal Statement */}
-      <ScrollStatement />
+        {/* Sticky Vertical Glowing Socials */}
+        <FloatingSocials />
 
-      {/* 6. Main Portfolio Content Sections */}
-      <main className="container mx-auto max-w-7xl relative z-10">
-        <About />
-        <Experience />
-        <Projects />
-        <Contact />
-      </main>
-
-      {/* 7. Sticky Vertical Glowing Socials (Right Center) */}
-      <FloatingSocials />
-
-      {/* 8. Footer & Back To Top */}
-      <Footer />
-      <BackToTop />
-    </div>
+        {/* Footer & Back To Top */}
+        <Footer />
+        <BackToTop />
+      </div>
+    </BrowserRouter>
   );
 };
 

@@ -1,45 +1,41 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import Magnetic from "../components/Magnetic";
+import { Link, useLocation } from "react-router-dom";
+
+const NAV_ITEMS = [
+  { label: "Home", path: "/" },
+  { label: "About", path: "/about" },
+  { label: "Experience", path: "/experience" },
+  { label: "Projects", path: "/projects" },
+  { label: "Contact", path: "/contact" },
+];
 
 function Navigation({ onClick }) {
+  const location = useLocation();
+
   return (
     <ul className="nav-ul items-center">
-      <li className="nav-li">
-        <Magnetic strength={0.25}>
-          <a className="nav-link" href="#home" onClick={onClick}>
-            Home
-          </a>
-        </Magnetic>
-      </li>
-      <li className="nav-li">
-        <Magnetic strength={0.25}>
-          <a className="nav-link" href="#about" onClick={onClick}>
-            About
-          </a>
-        </Magnetic>
-      </li>
-      <li className="nav-li">
-        <Magnetic strength={0.25}>
-          <a className="nav-link" href="#experience" onClick={onClick}>
-            Experience
-          </a>
-        </Magnetic>
-      </li>
-      <li className="nav-li">
-        <Magnetic strength={0.25}>
-          <a className="nav-link" href="#projects" onClick={onClick}>
-            Projects
-          </a>
-        </Magnetic>
-      </li>
-      <li className="nav-li">
-        <Magnetic strength={0.25}>
-          <a className="nav-link" href="#contact" onClick={onClick}>
-            Contact
-          </a>
-        </Magnetic>
-      </li>
+      {NAV_ITEMS.map((item) => {
+        const isActive = location.pathname === item.path;
+        return (
+          <li key={item.path} className="nav-li">
+            <Magnetic strength={0.25}>
+              <Link
+                to={item.path}
+                onClick={onClick}
+                className={`nav-link relative py-1 px-3 rounded-full transition-all ${
+                  isActive
+                    ? "text-white font-semibold bg-lavender/20 border border-lavender/40 shadow-sm"
+                    : "text-neutral-400 hover:text-white"
+                }`}
+              >
+                {item.label}
+              </Link>
+            </Magnetic>
+          </li>
+        );
+      })}
       <li className="nav-li sm:ml-2">
         <Magnetic strength={0.35}>
           <a
@@ -67,8 +63,8 @@ const Navbar = () => {
       <div className="mx-auto c-space max-w-7xl">
         <div className="flex items-center justify-between py-3.5 sm:py-3">
           <Magnetic strength={0.25}>
-            <a
-              href="#home"
+            <Link
+              to="/"
               data-cursor="HOME"
               className="flex items-center gap-2 text-xl font-bold tracking-wider transition-colors text-white hover:text-lavender"
             >
@@ -78,7 +74,7 @@ const Navbar = () => {
               <span className="hidden sm:inline-block text-sm font-semibold tracking-normal text-neutral-200">
                 Mohit Singh
               </span>
-            </a>
+            </Link>
           </Magnetic>
 
           <button

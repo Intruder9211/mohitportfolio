@@ -46,10 +46,25 @@ export const Timeline = ({ data }) => {
                 <div className="absolute flex items-center justify-center w-10 h-10 rounded-full -left-[15px] bg-midnight border border-white/10 shadow-lg">
                   <div className="w-3.5 h-3.5 rounded-full bg-lavender animate-pulse" />
                 </div>
-                <div className="flex-col hidden gap-1.5 text-xl font-bold md:flex md:pl-16 md:text-3xl text-neutral-200">
-                  <span className="text-xs font-semibold tracking-wider uppercase text-lavender px-3 py-1 rounded-full bg-midnight/90 border border-white/10 w-fit">
-                    {item.date}
-                  </span>
+                <div className="flex-col hidden gap-2 text-xl font-bold md:flex md:pl-16 md:text-3xl text-neutral-200">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-xs font-semibold font-mono tracking-wider text-neutral-300 px-3 py-1 rounded-full bg-midnight/90 border border-white/10">
+                      {item.date}
+                    </span>
+                    <span className={`text-[11px] font-semibold font-mono px-2.5 py-0.5 rounded-full border ${
+                      item.subTitle
+                        ? "bg-aqua/10 text-aqua border-aqua/30"
+                        : "bg-lavender/15 text-lavender border-lavender/30"
+                    }`}>
+                      {item.subTitle ? "Education" : "Work"}
+                    </span>
+                    {item.date.includes("Present") && (
+                      <span className="text-[11px] font-semibold font-mono px-2 py-0.5 rounded-full bg-mint/15 text-mint border border-mint/30 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-mint animate-pulse" />
+                        Present
+                      </span>
+                    )}
+                  </div>
                   <h3 className="text-2xl text-white font-bold tracking-tight">{item.title}</h3>
                   {item.link ? (
                     <a

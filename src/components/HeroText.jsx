@@ -1,6 +1,7 @@
 import { FlipWords } from "./FlipWords";
 import { motion } from "motion/react";
 import Magnetic from "./Magnetic";
+import { Link } from "react-router-dom";
 
 const HeroText = () => {
   const words = ["Secure", "Modern", "Scalable", "Intelligent"];
@@ -78,13 +79,13 @@ const HeroText = () => {
           transition={{ delay: 1.9 }}
         >
           <Magnetic strength={0.3}>
-            <a
-              href="#projects"
+            <Link
+              to="/projects"
               data-cursor="EXPLORE"
               className="px-6 py-3.5 text-sm font-semibold tracking-wide text-white transition-all rounded-full shadow-xl bg-gradient-to-r from-royal to-lavender hover:shadow-lavender/30 cursor-pointer block"
             >
               View Projects 🚀
-            </a>
+            </Link>
           </Magnetic>
 
           <Magnetic strength={0.3}>
@@ -101,13 +102,13 @@ const HeroText = () => {
           </Magnetic>
 
           <Magnetic strength={0.3}>
-            <a
-              href="#contact"
+            <Link
+              to="/contact"
               data-cursor="HELLO ✉"
               className="px-5 py-3.5 text-sm font-medium text-neutral-300 transition-all border rounded-full border-white/10 bg-midnight/60 hover:text-white hover:border-white/30 cursor-pointer backdrop-blur-md block"
             >
               Contact Me ✉️
-            </a>
+            </Link>
           </Magnetic>
         </motion.div>
       </div>
