@@ -44,7 +44,7 @@ export default function Footer() {
         {/* Right */}
         <div className="flex items-center gap-4">
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/mohit-singhintruder9211/"
             target="_blank"
             rel="noreferrer"
             className="text-xs font-medium text-[#171717] hover:text-[#E66A42] transition-colors"
@@ -52,7 +52,7 @@ export default function Footer() {
             LinkedIn
           </a>
           <a
-            href="https://github.com"
+            href="https://github.com/Intruder9211"
             target="_blank"
             rel="noreferrer"
             className="text-xs font-medium text-[#171717] hover:text-[#E66A42] transition-colors"

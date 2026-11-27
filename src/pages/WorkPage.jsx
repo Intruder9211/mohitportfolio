@@ -10,9 +10,9 @@ const PERSONAL_PROJECTS = [
     tech: ['Next.js', 'React.js', 'Three.js', 'Tailwind CSS'],
     image: '/assets/project-clownbros.jpg',
     links: [
-      { label: 'Live', href: '#contact' },
-      { label: 'Dashboard', href: '#contact' },
-      { label: 'GitHub', href: 'https://github.com' },
+      { label: 'Live', href: 'https://clownbros.vercel.app' },
+      { label: 'Dashboard', href: 'https://clownbros-dashboard.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/Intruder9211/clownbros' },
     ],
   },
   {
@@ -23,8 +23,8 @@ const PERSONAL_PROJECTS = [
     tech: ['Next.js', 'React.js', 'TypeScript', 'Tailwind CSS'],
     image: '/assets/project-clownmart.jpg',
     links: [
-      { label: 'Live', href: '#contact' },
-      { label: 'GitHub', href: 'https://github.com' },
+      { label: 'Live', href: 'https://theclownmart.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/Intruder9211/clownmart' },
     ],
   },
   {
@@ -35,8 +35,8 @@ const PERSONAL_PROJECTS = [
     tech: ['Next.js', 'PostgreSQL', 'Prisma', 'REST APIs'],
     image: '/assets/project-clownfounder.jpg',
     links: [
-      { label: 'Live', href: '#contact' },
-      { label: 'GitHub', href: 'https://github.com' },
+      { label: 'Live', href: 'https://clown-founder.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/Intruder9211/theclownfounder' },
     ],
   },
   {
@@ -46,7 +46,7 @@ const PERSONAL_PROJECTS = [
       'Modern personal finance and wealth management web platform with clean editorial UI and responsive data views.',
     tech: ['Next.js', 'React.js', 'Tailwind CSS', 'Vercel'],
     image: '/assets/project-moneyviora.jpg',
-    links: [{ label: 'Live website', href: '#contact' }],
+    links: [{ label: 'Live website', href: 'https://moneyviora.vercel.app' }],
   },
   {
     title: 'ClownEaser',
@@ -55,7 +55,7 @@ const PERSONAL_PROJECTS = [
       'Minimalist creative productivity platform designed for fast, distraction-free workflows.',
     tech: ['Next.js', 'TypeScript', 'SQLite', 'Tailwind CSS'],
     image: '/assets/project-clowneaser.jpg',
-    links: [{ label: 'Live website', href: '#contact' }],
+    links: [{ label: 'Live website', href: 'https://clowneaser.vercel.app' }],
   },
 ];
 

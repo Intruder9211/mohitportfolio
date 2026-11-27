@@ -35,14 +35,16 @@ export default function ContactPage() {
 
             <div className="space-y-4">
               <a
-                href="tel:+917303061282"
+                href="https://wa.me/917303061282"
+                target="_blank"
+                rel="noreferrer"
                 className="flex items-center gap-3.5 bg-white border border-[#E8E5DF] hover:border-[#E66A42] rounded-xl p-4 transition-colors group"
               >
                 <div className="w-10 h-10 rounded-full bg-[#F8F7F3] border border-[#E8E5DF] flex items-center justify-center text-[#171717] group-hover:text-[#E66A42]">
                   <Phone className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs text-[#77746E]">Phone</div>
+                  <div className="text-xs text-[#77746E]">WhatsApp / Phone</div>
                   <div className="text-sm font-semibold text-[#171717]">
                     +91 7303061282
                   </div>

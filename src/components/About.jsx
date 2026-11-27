@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Code2, ShoppingBag, Gauge, Plug } from 'lucide-react';
 import MagneticButton from './MagneticButton';
+import PortraitPuzzle from './PortraitPuzzle';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -42,18 +43,9 @@ export default function About() {
     >
       <div className="max-w-[1320px] mx-auto px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left: Portrait with architectural decorative shapes */}
+          {/* Left: Interactive 3x3 Sliding Portrait Puzzle */}
           <div className="lg:col-span-5 about-reveal relative">
-            {/* Subtle architectural frame */}
-            <div className="relative rounded-2xl overflow-hidden bg-white border border-[#E8E5DF] aspect-[4/3.4] shadow-[0_14px_40px_rgba(23,23,23,0.05)]">
-              <img
-                src="/assets/portrait.jpg"
-                alt="Mohit Singh — Creative Developer"
-                className="w-full h-full object-cover object-top"
-              />
-              {/* Subtle architectural corner accent */}
-              <div className="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-[#E66A42]/70 rounded-tl-md pointer-events-none" />
-            </div>
+            <PortraitPuzzle />
 
             {/* Architectural geometric accent */}
             <div
