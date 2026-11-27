@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import MagneticButton from './MagneticButton';
 
 const NAV_LINKS = [
@@ -66,13 +66,25 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Right CTA */}
-        <Link to="/contact">
-          <MagneticButton className="inline-flex items-center gap-2 bg-[#171717] hover:bg-[#E66A42] text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full transition-colors duration-300 cursor-pointer">
-            <span>Let&apos;s Talk</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </MagneticButton>
-        </Link>
+        {/* Right CTAs */}
+        <div className="flex items-center gap-2.5">
+          <a
+            href="/Mohit_Singh_CV.pdf"
+            download="Mohit_Singh_CV.pdf"
+            className="inline-flex items-center gap-1.5 bg-white hover:border-[#E66A42] hover:text-[#E66A42] text-[#171717] border border-[#E8E5DF] text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full transition-colors duration-300"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Download CV</span>
+            <span className="sm:hidden">CV</span>
+          </a>
+
+          <Link to="/contact">
+            <MagneticButton className="inline-flex items-center gap-2 bg-[#171717] hover:bg-[#E66A42] text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full transition-colors duration-300 cursor-pointer">
+              <span>Let&apos;s Talk</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </MagneticButton>
+          </Link>
+        </div>
       </div>
     </header>
   );
